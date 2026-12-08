@@ -12,10 +12,31 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-    @GetMapping("/hello")
+    @GetMapping("/student")
+    public ArrayList<Student> getAllStudents() {
+        return studentService.getAllStudents();
+    }
+
+    @PostMapping("/student")
+    public ArrayList<Student> addStudent(@RequestBody ArrayList<Student> s) {
+        return studentService.addStudents(s);
+    }
+
+
+    @PutMapping("/student/{id}")
+    public Student updateStudent(@PathVariable int id,
+                                 @RequestBody Student updateStudent) {
+        return studentService.updateStudent(id, updateStudent);
+    }
+    @DeleteMapping("/student/{id}")
+    public String deleteStudent(@PathVariable int id) {
+        return studentService.deleteStudent(id);
+    }
+
+   /* @GetMapping("/hello")
     public String sayHello() {
         return "Hello! Welcome to Spring Boot";
-    }
+    }*/
 
     /* @GetMapping("/student")
      public Student getStudent(){
@@ -28,24 +49,5 @@ public class StudentController {
         return s;
     }*/
 
-    @PostMapping("/student")
-    public ArrayList<Student> addStudent(@RequestBody ArrayList<Student> s) {
-        return studentService.addStudents(s);
-    }
-
-    @GetMapping("/student")
-    public ArrayList<Student> getAllStudents() {
-        return studentService.getAllStudents();
-    }
-
-    @PutMapping("/student/{id}")
-    public Student updateStudent(@PathVariable int id,
-                                 @RequestBody Student updateStudent) {
-        return studentService.updateStudent(id, updateStudent);
-    }
-    @DeleteMapping("/student/{id}")
-    public String deleteStudent(@PathVariable int id) {
-        return studentService.deleteStudent(id);
-    }
 
 }
