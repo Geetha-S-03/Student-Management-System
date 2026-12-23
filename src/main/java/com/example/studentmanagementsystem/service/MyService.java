@@ -1,5 +1,5 @@
 
-package com.example.studentmanagementsystem;
+package com.example.studentmanagementsystem.service;
 
 import org.springframework.stereotype.Component;
 
