@@ -1,0 +1,2 @@
+ALTER TABLE student
+    ADD COLUMN status VARCHAR(20);

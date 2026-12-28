@@ -1,0 +1,1 @@
+SELECT 'V12 migration executed';

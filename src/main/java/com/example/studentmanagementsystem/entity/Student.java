@@ -21,7 +21,7 @@ public class Student {
     private String name;
     private String dep;
     private String college;
-
+    private String city;
 
     public Student() {
     }

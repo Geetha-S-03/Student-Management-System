@@ -25,8 +25,11 @@ public class AuthController {
 
     // Admin account
     @PostMapping("/create-admin")
-    public ResponseEntity<User> createAdmin(@RequestBody User user) {
-
+    public ResponseEntity<User> createAdmin(//@RequestBody User user
+                                            @RequestHeader("username") String username,@RequestHeader("password")String password) {
+        User user=new User();
+        user.setUsername(username);
+        user.setPassword(password);
         User createdAdmin = userService.createAdmin(user);
 
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -35,8 +38,11 @@ public class AuthController {
 
     // User Registration
     @PostMapping("/register")
-    public ResponseEntity<User> register(@RequestBody User user) {
-
+    public ResponseEntity<User> register(//@RequestBody User user
+                                         @RequestHeader("username") String username,@RequestHeader("password")String password){
+    User user=new User();
+    user.setUsername(username);
+    user.setPassword(password);
         User registeredUser = userService.registerUser(user);
 
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -46,10 +52,11 @@ public class AuthController {
     // User Login
     @PostMapping("/login")
     public ResponseEntity<?> login(
-            @RequestBody Map<String, String> request) {
+           // body--> @RequestBody Map<String, String> request
+           @RequestHeader("username") String username,@RequestHeader("password") String password) {
 
-        String username = request.get("username");
-        String password = request.get("password");
+       //body--> String username = request.get("username");
+       //body--> String password = request.get("password");
 
         if (username == null || username.isBlank()
                 || password == null || password.isBlank()) {

@@ -43,7 +43,7 @@ public class UserService {
             );
         }
 
-        // Assign default role
+
         user.setRole("USER");
 
         // Encode password
