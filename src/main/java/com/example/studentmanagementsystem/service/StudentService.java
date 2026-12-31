@@ -20,9 +20,12 @@ public class StudentService {
             LoggerFactory.getLogger(StudentService.class);
 
     private final StudentRepository studentRepository;
+    private final EmailService emailService;
 
-    public StudentService(StudentRepository studentRepository) {
+    public StudentService(StudentRepository studentRepository,
+                          EmailService emailService) {
         this.studentRepository = studentRepository;
+        this.emailService = emailService;
     }
 
     // Common method to check records
@@ -48,12 +51,25 @@ public class StudentService {
                 );
     }
 
-    // 2. Add Students
+    // 2. Add Students + Background Email
     public List<Student> addStudents(List<Student> newStudents) {
 
         log.info("Adding {} students", newStudents.size());
 
-        return studentRepository.saveAll(newStudents);
+        List<Student> savedStudents =
+                studentRepository.saveAll(newStudents);
+
+        for (Student student : savedStudents) {
+            if (student.getEmail() != null &&
+                    !student.getEmail().isBlank()) {
+
+                emailService.sendRegistrationEmail(
+                        student.getEmail()
+                );
+            }
+        }
+
+        return savedStudents;
     }
 
     // 3. Get All Students

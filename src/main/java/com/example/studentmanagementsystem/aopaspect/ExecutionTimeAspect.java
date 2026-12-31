@@ -14,26 +14,42 @@ import org.springframework.stereotype.Component;
 @Order(3)
 public class ExecutionTimeAspect {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(ExecutionTimeAspect.class);
+    private static final Logger performanceLog =
+            LoggerFactory.getLogger("PERFORMANCE");
 
     // GET http://localhost:8080/student/count/CSE
 
-    @Around("execution(* com.example.studentmanagementsystem.service.StudentService.*(..))")
+    @Around("execution(* com.example.studentmanagementsystem.service.*.*(..))")
     public Object calculateExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
+        performanceLog.info("ExecutionTimeAspect Started");
 
-        log.info("ExecutionTimeAspect Started");
+            String className=joinPoint.getTarget().getClass().getSimpleName();
+            String methodName=joinPoint.getSignature().getName();
+            String timestamp=java.time.LocalDateTime.now().toString();
+            String status="SUCCESS";
+            String exceptionDetails="N/A";
 
-        long start = System.currentTimeMillis();
+        long start = System.nanoTime();
+        Object result=null;
+        try {
+             result = joinPoint.proceed();
+        }
+        catch(Throwable ex){
+            status="FAILED";
+            exceptionDetails=ex.getMessage();
+            throw ex;
 
-        Object result = joinPoint.proceed();
+        }
+        finally {
+            long end = System.nanoTime();
 
-        long end = System.currentTimeMillis();
+            long executionTime = (end - start)/1_000_000;
+            performanceLog.info(
+                    "\nTimestamp: {} \nClass: {} \nMethod: {} \nStatus: {} \nExecution Time: {} ms \nException: {}",
+                    timestamp, className, methodName, status, executionTime, exceptionDetails
+            );
+        }
 
-        long executionTime = end - start;
-
-        log.info("Method: {}", joinPoint.getSignature().getName());
-        log.info("Execution Time: {} ms", executionTime);
 
         return result;
     }

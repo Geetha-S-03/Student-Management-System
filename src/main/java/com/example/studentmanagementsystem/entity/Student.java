@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @Entity
 @Table(name = "student")
-@JsonPropertyOrder({"id", "name", "dep", "college"})
+@JsonPropertyOrder({"id", "name", "dep", "college","email"})
 public class Student {
 
     @Id
@@ -21,16 +21,17 @@ public class Student {
     private String name;
     private String dep;
     private String college;
-    private String city;
+    private String email;
 
     public Student() {
     }
 
 
-    public Student(String name, String dep, String college) {
+    public Student(String name, String dep, String college,String email) {
         this.name = name;
         this.dep = dep;
         this.college = college;
+        this.email=email;
     }
 
 
@@ -65,5 +66,13 @@ public class Student {
     }
     public void setCollege(String college) {
         this.college = college;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
